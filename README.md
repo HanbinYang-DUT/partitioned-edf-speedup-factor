@@ -37,3 +37,8 @@ bibtex BetterBounds_annotated
 xelatex BetterBounds_annotated.tex
 xelatex BetterBounds_annotated.tex
 ```
+
+## Notes
+
+- This manuscript is an extended journal version of the paper published at IEEE RTSS 2021.
+- Compiling `BetterBounds_annotated.tex` requires `xelatex` with the `ctex` package and Chinese font support; the clean submission version (`BetterBounds.tex`) compiles with standard `pdflatex`.
