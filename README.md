@@ -12,6 +12,7 @@ Elsevier `elsarticle` manuscript prepared for *Information and Computation*.
 | `BetterBounds.tex` / `BetterBounds.pdf` | Clean, submission-ready manuscript (no revision markup) |
 | `BetterBounds_annotated.tex` / `BetterBounds_annotated.pdf` | Annotated review copy with highlighted edits, `[Rev #k]` tags, and concise Chinese rationale notes |
 | `CoverLetter.md` | Draft cover letter to the Editor-in-Chief (for separate submission in Editorial Manager) |
+| `verify_witness.py` | Self-contained Python 3 script (standard library only) verifying all witness vectors, feasibility checks up to $t = 13{,}479{,}872$, Table 1, and upper-bound constants |
 | `references.bib` | Cleaned BibTeX bibliography database |
 | `elsarticle-num.bst` | Elsevier numbered bibliography style |
 | `eta-xi.png` | Fig. 1: Auxiliary sequence $\{\eta_n\}$ vs. $\{\xi_n\}$ |
@@ -38,6 +39,16 @@ bibtex BetterBounds_annotated
 xelatex BetterBounds_annotated.tex
 xelatex BetterBounds_annotated.tex
 ```
+
+## Verifying the Examples
+
+Requires Python 3 (standard library only, no third-party packages):
+
+```bash
+python verify_witness.py
+```
+
+Checks all six numerical claims in under 2 seconds using exact integer/rational arithmetic (plus 50-digit `Decimal` and Simpson cross-checks for the closed-form integral in Lemma 13).
 
 ## Notes
 

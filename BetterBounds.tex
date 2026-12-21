@@ -12,6 +12,7 @@
 \usepackage{amsmath,amssymb,amsfonts,amsthm}
 \usepackage{textcomp}
 \usepackage{url}
+\def\UrlBreaks{\do\/\do-\do_}
 \usepackage{booktabs}
 \usepackage{lineno}
 
@@ -395,7 +396,7 @@ p''_j=kp'_{\left\lceil \frac{j}{k}\right\rceil} \textrm{ for any }1\le j\le 32.
 
 The proof of Lemma \ref{le:increasing} indicates that \[\bvec{p''}\in\mathcal{P}_{32} \textrm{ and }\eta(\bvec{p''})=\eta(\bvec{p'})>0.5.\]
 
-Then, by locally tuning $\bvec{p''}$, we get $\bvec{p}\in\pint^{32}$ which differs from $\bvec{p''}$ only in the last 4 entries. Specifically, $p_i=p''_i$ for $1\le i\le 28$, $p_{29}=44,p_{30}=46,p_{31}=45,p_{32}=185$. Again, direct rational calculation gives $\eta(\bvec{p}) = \frac{1204693}{2396416} > 0.502705$ and $\sum_{i=1}^{32} \frac{1}{p_i} < 1$, and by the same reasoning we can computationally verify that $\bvec{p}$ satisfies Condition~\eqref{con:feasible} for integers $1 \le t \le \mathrm{LCM}(\bvec{p})+32 = 13479872 < 1.5\times 10^7$.
+Then, by locally tuning $\bvec{p''}$, we get $\bvec{p}\in\pint^{32}$ which differs from $\bvec{p''}$ only in the last 4 entries. Specifically, $p_i=p''_i$ for $1\le i\le 28$, $p_{29}=44,p_{30}=46,p_{31}=45,p_{32}=185$. Again, direct rational calculation gives $\eta(\bvec{p}) = \frac{1204693}{2396416} > 0.502705$ and $\sum_{i=1}^{32} \frac{1}{p_i} < 1$, and by the same reasoning we can computationally verify that $\bvec{p}$ satisfies Condition~\eqref{con:feasible} for integers $1 \le t \le \mathrm{LCM}(\bvec{p})+32 = 13479872 < 1.5\times 10^7$.\footnote{A self-contained Python verification script confirming all witness vectors, feasibility checks, and numerical constants in this paper is available at \url{https://github.com/HanbinYang-DUT/partitioned-edf-speedup-factor/blob/main/verify_witness.py}.}
 
 The theorem thus holds.
 \end{proof}
@@ -921,7 +922,7 @@ Altogether, \textbf{Claim 2 also holds} and the lemma is proven.
 % The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
 %
 % \section*{Data availability}
-% All data analyzed during this study are included explicitly within this article (notably the witness period vectors in the proof of Theorem~\ref{th:lowerbound}). No external datasets were generated or required.
+% All data analyzed during this study are included explicitly within this article (notably the witness period vectors in the proof of Theorem~\ref{th:lowerbound}). A companion Python verification script (\texttt{verify\_witness.py}) is available at \url{https://github.com/HanbinYang-DUT/partitioned-edf-speedup-factor/blob/main/verify_witness.py}. No external datasets were generated or required.
 %
 % \section*{Acknowledgments}
 % This work is partly supported by the National Natural Science Foundation of China (Grant Nos.~11971091, 62072433, 62090020) and the Fundamental Research Funds for the Central Universities (Grant Nos.~DUT21RC(3)102, DUT21LAB302). (Authors to confirm final grant numbers before submission.)
