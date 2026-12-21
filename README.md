@@ -11,6 +11,7 @@ Elsevier `elsarticle` manuscript prepared for *Information and Computation*.
 | --- | --- |
 | `BetterBounds.tex` / `BetterBounds.pdf` | Clean, submission-ready manuscript (no revision markup) |
 | `BetterBounds_annotated.tex` / `BetterBounds_annotated.pdf` | Annotated review copy with highlighted edits, `[Rev #k]` tags, and concise Chinese rationale notes |
+| `CoverLetter.md` | Draft cover letter to the Editor-in-Chief (for separate submission in Editorial Manager) |
 | `references.bib` | Cleaned BibTeX bibliography database |
 | `elsarticle-num.bst` | Elsevier numbered bibliography style |
 | `eta-xi.png` | Fig. 1: Auxiliary sequence $\{\eta_n\}$ vs. $\{\xi_n\}$ |
