@@ -26,6 +26,7 @@
   }\par\smallskip
 }
 \usepackage{url}
+\usepackage{booktabs}
 
 %% Revision highlighting toggle (set \highlightrevfalse for a clean submission copy)
 \newif\ifhighlightrev
@@ -77,23 +78,32 @@
 \cortext[cor1]{Corresponding author.}
 
 \affiliation[aff1]{organization={School of Software Technology, Dalian University of Technology},
+                   city={Dalian},
+                   postcode={116620},
                    country={China}}
 
 \affiliation[aff2]{organization={SK-Lab of Media Convergence Production Technology and Systems, Chinaso Inc.},
+                   city={Beijing},
+                   postcode={100077},
                    country={China}}
 
 \affiliation[aff3]{organization={Department of Electrical and Computer Engineering, University of Central Florida},
+                   city={Orlando},
+                   state={FL},
+                   postcode={32816},
                    country={USA}}
 
 \affiliation[aff4]{organization={School of Mathematical Sciences, Dalian University of Technology},
+                   city={Dalian},
+                   postcode={116024},
                    country={China}}
 
 \begin{abstract}
-Even though earliest-deadline-first (EDF) is optimal in terms of uniprocessor schedulability, it is co-NP-hard to precisely verify uniprocessor schedulability for constrained-deadline task sets. The most efficient way to solve this problem in polynomial time is via a partially linear approximation of the demand bound function. Such an approximation leads to a simple uniprocessor schedulability \rev{test} with speedup factor $\rho$. \rev{The factor} $\rho$ is also important in \rev{multiprocessor} scheduling, since the well-known Deadline-Monotonic Partitioned-EDF has \rev{asymptotic} speedup factor at most $1+\rho$. The current state-of-the-art results indicate that $\rho$ is within the range $[1.5,14/9]$. \rev{In particular}, it has been conjectured that $\rho=1.5$. \revtag{Rev \#25}
+Although earliest-deadline-first (EDF) is optimal for uniprocessor schedulability, it is co-NP-hard to verify schedulability for constrained-deadline task sets. The most efficient polynomial-time approach uses a partially linear approximation of the demand bound function, yielding a simple uniprocessor schedulability \rev{test} with speedup factor $\rho$. \rev{The factor} $\rho$ is also important in \rev{multiprocessor} scheduling, since the well-known Deadline-Monotonic Partitioned-EDF has \rev{asymptotic} speedup factor at most $1+\rho$. Previously, $\rho$ was known to lie in $[1.5,14/9]$; \rev{in particular}, it has been conjectured that $\rho=1.5$. \revtag{Rev \#25}
 
-This paper improves the range of $\rho$ to $(1.5027, 1.5380)$. The improved lower bound disproves the conjecture that $\rho=1.5$.
-A novel technique is to construct an auxiliary function that is larger than the approximate demand bound function but keeps the supremum $\rho$ unchanged.
-It solves the dilemma that beating the lower bound $1.5$ requires extremely large task sets, while the large size makes it difficult to handle. This technique not only enables us to disprove $1.5$ by a task set of only eight tasks, but also sheds light on future work in transferring and downsizing task sets and deriving utilization-bound-based tests for various workload abstraction models.
+This paper improves the range of $\rho$ to $(1.5027, 1.5380)$, disproving the conjecture that $\rho=1.5$.
+Our key technique constructs an auxiliary function larger than the approximate demand bound function while keeping the supremum $\rho$ unchanged.
+This resolves the dilemma that beating the lower bound $1.5$ requires extremely large task sets, which are difficult to analyze. This technique enables us to disprove $1.5$ with only eight tasks and sheds light on future work in transferring and downsizing task sets and deriving utilization-bound-based tests for various workload abstraction models.
 \end{abstract}
 
 %% Research highlights (uncomment only if submitting highlights inside the PDF;
@@ -111,7 +121,7 @@ Sporadic tasks \sep Resource augmentation bound \sep Partitioned scheduling \sep
 \end{keyword}
 
 \end{frontmatter}
-\revwhy{[Rev \#1,\#25,\#29 · 模板迁移与摘要/首页说明]}{(1) 从 Springer \texttt{svjour3} 迁移为 Elsevier \texttt{elsarticle}（目标期刊 \textit{Information and Computation}），使用 \texttt{elsarticle-num} 按引用顺序编号、\texttt{amsthm} 自动证毕并修正附录引用以免出现 ``Appendix Appendix A''；(2) 首页脚注披露 RTSS 2021 会议初版~\cite{liu2021tighter}（期刊扩展稿规范要求）；(3) 四节非必需末尾声明（CRediT / 利益冲突 / 数据可用性 / 基金资助号）已在文末注释保留，待全体作者确认后再启用；(4) 摘要修正 \texttt{test}、\texttt{multiprocessor}、\texttt{asymptotic}、``The factor $\rho$''、``In particular'' 等英语用词。}
+\revwhy{[Rev \#1,\#25,\#29 · 模板迁移与摘要/首页说明]}{(1) 从 Springer \texttt{svjour3} 迁移为 Elsevier \texttt{elsarticle}（目标期刊 \textit{Information and Computation}），使用 \texttt{elsarticle-num} 按引用顺序编号、\texttt{amsthm} 自动证毕并修正附录引用以免出现 ``Appendix Appendix A''；(2) 首页脚注披露 RTSS 2021 会议初版~\cite{liu2021tighter}（期刊扩展稿规范要求），并补全 4 个单位的城市、州与邮编信息；(3) 四节非必需末尾声明（CRediT / 利益冲突 / 数据可用性 / 基金资助号）已在文末注释保留，待全体作者确认后再启用；(4) 摘要精简措辞使其完整落于第 1 页并修正 \texttt{test}、\texttt{multiprocessor}、\texttt{asymptotic}、``The factor $\rho$''、``in particular'' 等用词；(5) 统一文献 [19] 格式、Table 1 改用 \texttt{booktabs} 三线表、4 张配图统一为 RGB / 300 DPI，并在纯净投稿版开启可选行号 \texttt{lineno}。}
 
 \section{Introduction}
 \label{sec:introduction}
@@ -542,29 +552,22 @@ Table~\ref{ta:example} indicates the corresponding $S_i$ and $\alpha_i$ \rev{val
 \end{example}
 \revwhy{[Rev \#6,\#25,\#26 · 例 1 闭合花括号修复]}{原稿 ``\texttt{\{\textbackslash em Consider ...}'' 漏写闭合 ``\texttt{\}}''，导致原 PDF 第 14--25 页（直至参考文献）全部变成斜体；改用标准 \texttt{example} 环境彻底修复。}
 
- \begin{table}[t]
- \caption{An example of   $S_{i}$
- and $\alpha_{i}$, where   $n=5$.}
-  \begin{center}
- \begin{tabular}{|c|c|c|c|c|c|}
-   \hline
-   $i$ & 1 & 2 & 3 & 4 & 5  \\
-   \hline
-   $p_i$ & 60 & 21 & 20 & 71 & 70 \\
-   \hline
-   $i + p_i$  & 61 & 23 & 23 &  75 & 75 \\
-   \hline
-   $S_{i}$ & \{1,2,3\} & \{2,3\} & \{2,3\} & \{1,2,3,4,5\} & \{1,2,3,4,5\}  \\
-   \hline
-   $|S_{i}|$ & 3 & 2 & 2 & 5 & 5  \\
-  \hline
-   \{$|S_{i}|$\} & \multicolumn{5}{|c|}{ \{2,2,3,5,5\}} \\
-   \hline
-   $\alpha_{i}$ & 2 & 2 & 3& 5& 5  \\
-   \hline
- \end{tabular}\label{ta:example}
- \end{center}
- \end{table}
+\begin{table}[t]
+\centering
+\caption{An example of $S_{i}$ and $\alpha_{i}$, where $n=5$.}\label{ta:example}
+\begin{tabular}{lccccc}
+  \toprule
+  $i$ & $1$ & $2$ & $3$ & $4$ & $5$ \\
+  \midrule
+  $p_i$ & $60$ & $21$ & $20$ & $71$ & $70$ \\
+  $i + p_i$ & $61$ & $23$ & $23$ & $75$ & $75$ \\
+  $S_{i}$ & $\{1,2,3\}$ & $\{2,3\}$ & $\{2,3\}$ & $\{1,2,3,4,5\}$ & $\{1,2,3,4,5\}$ \\
+  $|S_{i}|$ & $3$ & $2$ & $2$ & $5$ & $5$ \\
+  $\{|S_{i}|\}$ & \multicolumn{5}{c}{$\{2,2,3,5,5\}$} \\
+  $\alpha_{i}$ & $2$ & $2$ & $3$ & $5$ & $5$ \\
+  \bottomrule
+\end{tabular}
+\end{table}
 
 \medskip
 We will see that $\alpha_i$ cannot be arbitrarily small. 

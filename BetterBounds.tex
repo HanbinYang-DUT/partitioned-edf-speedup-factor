@@ -12,6 +12,8 @@
 \usepackage{amsmath,amssymb,amsfonts,amsthm}
 \usepackage{textcomp}
 \usepackage{url}
+\usepackage{booktabs}
+\usepackage{lineno}
 
 %% Theorem environments (not predefined by elsarticle)
 \theoremstyle{plain}
@@ -56,23 +58,32 @@
 \cortext[cor1]{Corresponding author.}
 
 \affiliation[aff1]{organization={School of Software Technology, Dalian University of Technology},
+                   city={Dalian},
+                   postcode={116620},
                    country={China}}
 
 \affiliation[aff2]{organization={SK-Lab of Media Convergence Production Technology and Systems, Chinaso Inc.},
+                   city={Beijing},
+                   postcode={100077},
                    country={China}}
 
 \affiliation[aff3]{organization={Department of Electrical and Computer Engineering, University of Central Florida},
+                   city={Orlando},
+                   state={FL},
+                   postcode={32816},
                    country={USA}}
 
 \affiliation[aff4]{organization={School of Mathematical Sciences, Dalian University of Technology},
+                   city={Dalian},
+                   postcode={116024},
                    country={China}}
 
 \begin{abstract}
-Even though earliest-deadline-first (EDF) is optimal in terms of uniprocessor schedulability, it is co-NP-hard to precisely verify uniprocessor schedulability for constrained-deadline task sets. The most efficient way to solve this problem in polynomial time is via a partially linear approximation of the demand bound function. Such an approximation leads to a simple uniprocessor schedulability test with speedup factor $\rho$. The factor $\rho$ is also important in multiprocessor scheduling, since the well-known Deadline-Monotonic Partitioned-EDF has asymptotic speedup factor at most $1+\rho$. The current state-of-the-art results indicate that $\rho$ is within the range $[1.5,14/9]$. In particular, it has been conjectured that $\rho=1.5$.
+Although earliest-deadline-first (EDF) is optimal for uniprocessor schedulability, it is co-NP-hard to verify schedulability for constrained-deadline task sets. The most efficient polynomial-time approach uses a partially linear approximation of the demand bound function, yielding a simple uniprocessor schedulability test with speedup factor $\rho$. The factor $\rho$ is also important in multiprocessor scheduling, since the well-known Deadline-Monotonic Partitioned-EDF has asymptotic speedup factor at most $1+\rho$. Previously, $\rho$ was known to lie in $[1.5,14/9]$; in particular, it has been conjectured that $\rho=1.5$.
 
-This paper improves the range of $\rho$ to $(1.5027, 1.5380)$. The improved lower bound disproves the conjecture that $\rho=1.5$.
-A novel technique is to construct an auxiliary function that is larger than the approximate demand bound function but keeps the supremum $\rho$ unchanged.
-It solves the dilemma that beating the lower bound $1.5$ requires extremely large task sets, while the large size makes it difficult to handle. This technique not only enables us to disprove $1.5$ by a task set of only eight tasks, but also sheds light on future work in transferring and downsizing task sets and deriving utilization-bound-based tests for various workload abstraction models.
+This paper improves the range of $\rho$ to $(1.5027, 1.5380)$, disproving the conjecture that $\rho=1.5$.
+Our key technique constructs an auxiliary function larger than the approximate demand bound function while keeping the supremum $\rho$ unchanged.
+This resolves the dilemma that beating the lower bound $1.5$ requires extremely large task sets, which are difficult to analyze. This technique enables us to disprove $1.5$ with only eight tasks and sheds light on future work in transferring and downsizing task sets and deriving utilization-bound-based tests for various workload abstraction models.
 \end{abstract}
 
 %% Research highlights (uncomment only if submitting highlights inside the PDF;
@@ -90,6 +101,9 @@ Sporadic tasks \sep Resource augmentation bound \sep Partitioned scheduling \sep
 \end{keyword}
 
 \end{frontmatter}
+
+%% Comment out \linenumbers for final camera-ready version
+\linenumbers
 
 \section{Introduction}
 \label{sec:introduction}
@@ -504,29 +518,22 @@ Consider $n=5$ and $\bvec{p}=(60, 21, 20, 71, 70)$.
 Table~\ref{ta:example} indicates the corresponding $S_i$ and $\alpha_i$ values.
 \end{example}
 
- \begin{table}[t]
- \caption{An example of   $S_{i}$
- and $\alpha_{i}$, where   $n=5$.}
-  \begin{center}
- \begin{tabular}{|c|c|c|c|c|c|}
-   \hline
-   $i$ & 1 & 2 & 3 & 4 & 5  \\
-   \hline
-   $p_i$ & 60 & 21 & 20 & 71 & 70 \\
-   \hline
-   $i + p_i$  & 61 & 23 & 23 &  75 & 75 \\
-   \hline
-   $S_{i}$ & \{1,2,3\} & \{2,3\} & \{2,3\} & \{1,2,3,4,5\} & \{1,2,3,4,5\}  \\
-   \hline
-   $|S_{i}|$ & 3 & 2 & 2 & 5 & 5  \\
-  \hline
-   \{$|S_{i}|$\} & \multicolumn{5}{|c|}{ \{2,2,3,5,5\}} \\
-   \hline
-   $\alpha_{i}$ & 2 & 2 & 3& 5& 5  \\
-   \hline
- \end{tabular}\label{ta:example}
- \end{center}
- \end{table}
+\begin{table}[t]
+\centering
+\caption{An example of $S_{i}$ and $\alpha_{i}$, where $n=5$.}\label{ta:example}
+\begin{tabular}{lccccc}
+  \toprule
+  $i$ & $1$ & $2$ & $3$ & $4$ & $5$ \\
+  \midrule
+  $p_i$ & $60$ & $21$ & $20$ & $71$ & $70$ \\
+  $i + p_i$ & $61$ & $23$ & $23$ & $75$ & $75$ \\
+  $S_{i}$ & $\{1,2,3\}$ & $\{2,3\}$ & $\{2,3\}$ & $\{1,2,3,4,5\}$ & $\{1,2,3,4,5\}$ \\
+  $|S_{i}|$ & $3$ & $2$ & $2$ & $5$ & $5$ \\
+  $\{|S_{i}|\}$ & \multicolumn{5}{c}{$\{2,2,3,5,5\}$} \\
+  $\alpha_{i}$ & $2$ & $2$ & $3$ & $5$ & $5$ \\
+  \bottomrule
+\end{tabular}
+\end{table}
 
 \medskip
 We will see that $\alpha_i$ cannot be arbitrarily small.
