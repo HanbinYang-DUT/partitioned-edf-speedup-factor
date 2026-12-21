@@ -1,0 +1,25 @@
+# LaTeX auxiliary and build artifacts
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.spl
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.nav
+*.snm
+*.vrb
+*.dvi
+*.xdv
+
+# OS and editor temporary files
+Thumbs.db
+.DS_Store
+desktop.ini
+*.tmp
+*~
