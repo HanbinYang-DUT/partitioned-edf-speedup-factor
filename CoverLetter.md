@@ -26,7 +26,7 @@ A preliminary version of this work appeared in the *Proceedings of the 42nd IEEE
 >
 > 1. **Author list and order change relative to RTSS 2021:** RTSS 2021 listed (Xingwu Liu, Zizhao Chen, Xin Han [corr.], Zhenyu Sun, Zhishan Guo [corr.]), whereas this manuscript lists (Xin Han, Hanbin Yang, Zizhao Chen, Zhishan Guo, Xingwu Liu [corr.]). Add one brief sentence here explaining the change and confirming written consent from all authors involved, including Zhenyu Sun.
 > 2. **Corresponding author(s), affiliations, and emails:** Confirm the corresponding author(s), current affiliations/postal codes (especially Aff2: Beijing `100077` vs. `100803`), and emails below.
-> 3. **Declarations and funding:** Confirm final grant numbers / Acknowledgments, Declaration of competing interest, CRediT author roles, Data availability statement, and review the generative AI disclosure already placed before the References.
+> 3. **Declarations and funding:** Confirm `Declaration of competing interest`, CRediT author roles, and `Data availability` statement (finalized funding `Acknowledgements` and the generative AI disclosure are already placed before the References).
 
 Thank you for your time and consideration.
 
