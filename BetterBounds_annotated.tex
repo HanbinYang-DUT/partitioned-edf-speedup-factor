@@ -147,10 +147,8 @@ Great progress has been made to estimate $\rho$. For constrained-deadline tasks,
 \item We propose a counter-intuitive approach to analyzing speedup factors of schedulability testing. An auxiliary function is constructed that enlarges the approximate demand bound function while preserving the supremum, \rev{enabling us to observe} tighter lower bounds with small task sets. Using this method, we disprove the $1.5$ lower bound of $\rho$ by a set of eight tasks (found by brute-force search). On the contrary, to reach the same lower bound by the original approximate demand bound function, the minimal task set we identify is as large as $10^5$ (\rev{such a large set} \revtag{Rev \#26} is currently impossible to be found by brute-force search). \revtag{Rev \#25}
 \end{enumerate}
 
-\rev{A preliminary version of this work appeared at IEEE RTSS 2021~\cite{liu2021tighter}. This journal manuscript substantially extends~\cite{liu2021tighter} in four main aspects: (i)~we strengthen the lower bound on $\rho$ from $1.5026$ to $1.5027$ via a two-step lifting and local-tuning construction on $32$ tasks (Theorem~\ref{th:lowerbound}), while reducing the size of the explicit constrained-deadline witness achieving the bound from $5\times 10^5$ to $10^5$ tasks (Corollary~\ref{co:constrained}); (ii)~we provide complete, self-contained proofs for all core upper-bound lemmas whose proofs were omitted in~\cite{liu2021tighter} due to space limitations (Lemmas~\ref{le:betalowerbound}, \ref{le:boundpbyalpha}, \ref{le:swapping}, and~\ref{le:partialslope}); (iii)~we replace the qualitative $o(1)$ error terms in Section~\ref{sec:upper} with explicit, uniform $O(1/n)$ finite-$n$ error bounds (Lemmas~\ref{le:partialslope}--\ref{le:individualupperbound}) and prove Theorem~\ref{th:upperbound} directly via the nearly increasing property of $\{\eta_n\}$ (Lemma~\ref{le:increasing}), completely eliminating the reliance on the unproved limit-convergence lemma in~\cite{liu2021tighter}; and (iv)~we derive an exact closed-form analytical evaluation of the integral in Lemma~\ref{le:individualupperbound} in place of numerical software computation, alongside refined proofs, exact rational verifications, and improved illustrations throughout.} \revtag{Rev \#30}
-
 The rest of the paper is organized as follows. \rev{Sections~\ref{sec:model} and~\ref{sec:prelim}} provide the models, notations, and preliminary results. \rev{Section~\ref{sec:lowerbound}} proves the lower bound $1.5027$ of $\rho$, while \rev{Section~\ref{sec:upper}} improves the upper bound of $\rho$ to $1.5380$. \rev{Section~\ref{sec:conclusion}} concludes the work and points out future directions. \rev{\ref{app:lemma} presents the normalizing lemma.} \revtag{Rev \#25,\#27}
-\revwhy{[Rev \#16,\#24,\#25,\#26,\#27,\#30 · 引言综合修改]}{(1) 贡献 2 中旧范围 $[1.5,14/9]$ 宽度为 $1/18\approx 0.0556$、新范围宽 $0.0353$，真实缩减比例约 $36.46\%$（原稿误算为 $33\%$）；(2) 合并相邻文献引用并修正冠词/搭配/\texttt{big}$\to$\texttt{large} 等学术表达；(3) 节号全部改为动态 \texttt{\textbackslash ref}，清理废弃注释并补全附录结构说明；(4) 式 (2) 引用经讨论确认保留指向 $dbf^*$ 定义；(5) 依据 RTSS 2021 会议版原文逐一核对，在引言末尾补充与~\cite{liu2021tighter} 的 4 项实质性扩展对比说明（更紧下界 1.5027 及 5 倍缩小约束截止期见证集、补全会议版省略的 4 条核心引理完整证明、用显式 $O(1/n)$ 误差界与近增性质取代 $o(1)$ 及未证极限引理、给出积分闭式解析求值）。}
+\revwhy{[Rev \#16,\#24,\#25,\#26,\#27 · 引言综合修改]}{(1) 贡献 2 中旧范围 $[1.5,14/9]$ 宽度为 $1/18\approx 0.0556$、新范围宽 $0.0353$，真实缩减比例约 $36.46\%$（原稿误算为 $33\%$）；(2) 合并相邻文献引用并修正冠词/搭配/\texttt{big}$\to$\texttt{large} 等学术表达；(3) 节号全部改为动态 \texttt{\textbackslash ref}，清理废弃注释并补全附录结构说明；(4) 式 (2) 引用经讨论确认保留指向 $dbf^*$ 定义。}
 
 \section{System Model}
 \label{sec:model}
@@ -812,7 +810,7 @@ In this subsection an upper bound of $\xi$ will be derived. Basically, we begin 
 \rev{$\xi_n\le 0.53796+\frac{1.45}{n}$ for any $n\in \pint$.} \revtag{Rev \#10}
 \end{lemma}
 \begin{proof}
-Choose $c=0.8$, so $c_1 = 2 - \frac{1}{0.8} = 0.75$, $c_2 = \frac{(2\times 0.8 - 1)^2}{4\times 0.8} = 0.1125$, and $1 + \frac{c_2}{1-c_1} = 1.45$. \revtag{Rev \#10}
+Choose $c = 0.8$, so $c_1 = 0.75$, $c_2 = 0.1125$, and $1 + \frac{c_2}{1-c_1} = 1.45$. \revtag{Rev \#10}
 
 \revtag{Rev \#17}
 \begin{revblock}
@@ -984,6 +982,10 @@ Altogether, \textbf{Claim 2 also holds} and the lemma is proven.
 %
 % \section*{Acknowledgments}
 % This work is partly supported by the National Natural Science Foundation of China (Grant Nos.~11971091, 62072433, 62090020) and the Fundamental Research Funds for the Central Universities (Grant Nos.~DUT21RC(3)102, DUT21LAB302). (Authors to confirm final grant numbers before submission.)
+
+\section*{\rev{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}}
+\rev{During the preparation of this work the authors used Google Gemini to improve language, readability, and proofreading. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.} \revtag{Rev \#32}
+\revwhy{[Rev \#32 · Elsevier 官方生成式 AI 声明]}{依 \textit{Information and Computation} 官方 Guide for Authors 原文模板，紧接参考文献前如实声明在语言润色、可读性提升与校对中使用了生成式 AI 工具，并由作者全面复核负责。}
 
 \bibliographystyle{elsarticle-num}
 \bibliography{references}

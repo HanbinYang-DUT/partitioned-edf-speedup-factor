@@ -19,14 +19,14 @@ A preliminary version of this work appeared in the *Proceedings of the 42nd IEEE
 
 ## Submission Declarations
 
-- This manuscript is an extended version of the aforementioned IEEE RTSS 2021 conference paper, which is properly cited and disclosed both on the title page and in the Introduction. It is not currently under consideration for publication elsewhere.
+- This manuscript is an extended version of the aforementioned IEEE RTSS 2021 conference paper, which is properly cited and disclosed on the title page. It is not currently under consideration for publication elsewhere.
 - All authors have reviewed and approved the final manuscript and agree to its submission to *Information and Computation*.
 
 > **Authors to confirm before submission**
 >
 > 1. **Author list and order change relative to RTSS 2021:** RTSS 2021 listed (Xingwu Liu, Zizhao Chen, Xin Han [corr.], Zhenyu Sun, Zhishan Guo [corr.]), whereas this manuscript lists (Xin Han, Hanbin Yang, Zizhao Chen, Zhishan Guo, Xingwu Liu [corr.]). Add one brief sentence here explaining the change and confirming written consent from all authors involved, including Zhenyu Sun.
 > 2. **Corresponding author(s), affiliations, and emails:** Confirm the corresponding author(s), current affiliations/postal codes (especially Aff2: Beijing `100077` vs. `100803`), and emails below.
-> 3. **Declarations and funding:** Confirm final grant numbers / Acknowledgments, Declaration of competing interest, CRediT author roles, Data availability statement, and Elsevier's generative AI disclosure (if AI tools were used for language polishing).
+> 3. **Declarations and funding:** Confirm final grant numbers / Acknowledgments, Declaration of competing interest, CRediT author roles, Data availability statement, and review the generative AI disclosure already placed before the References.
 
 Thank you for your time and consideration.
 
