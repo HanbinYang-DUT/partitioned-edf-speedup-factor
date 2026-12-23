@@ -11,7 +11,7 @@ Elsevier `elsarticle` manuscript prepared for *Information and Computation*.
 | --- | --- |
 | `BetterBounds.tex` / `BetterBounds.pdf` | Clean, submission-ready manuscript (no revision markup) |
 | `BetterBounds_annotated.tex` / `BetterBounds_annotated.pdf` | Annotated review copy with highlighted edits, `[Rev #k]` tags, and concise Chinese rationale notes |
-| `CoverLetter.md` | Draft cover letter to the Editor-in-Chief (for separate submission in Editorial Manager) |
+| `CoverLetter.tex` / `CoverLetter.pdf` | Submission-ready cover letter to the Editor-in-Chief (uploaded separately in Editorial Manager) |
 | `verify_witness.py` | Self-contained Python 3 script (standard library only) verifying all witness vectors, feasibility checks up to $t = 13{,}479{,}872$, Table 1, and upper-bound constants |
 | `references.bib` | Cleaned BibTeX bibliography database |
 | `elsarticle-num.bst` | Elsevier numbered bibliography style |

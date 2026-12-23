@@ -122,7 +122,7 @@ Sporadic tasks \sep Resource augmentation bound \sep Partitioned scheduling \sep
 \end{keyword}
 
 \end{frontmatter}
-\revwhy{[Rev \#1,\#25,\#29 · 模板迁移与摘要/首页说明]}{(1) 从 Springer \texttt{svjour3} 迁移为 Elsevier \texttt{elsarticle}（目标期刊 \textit{Information and Computation}），使用 \texttt{elsarticle-num} 按引用顺序编号、\texttt{amsthm} 自动证毕并修正附录引用以免出现 ``Appendix Appendix A''；(2) 首页脚注披露 RTSS 2021 会议初版~\cite{liu2021tighter}（期刊扩展稿规范要求），并补全 4 个单位的城市、州与邮编信息；(3) 四节非必需末尾声明（CRediT / 利益冲突 / 数据可用性 / 基金资助号）已在文末注释保留，待全体作者确认后再启用；(4) 摘要精简措辞使其完整落于第 1 页并修正 \texttt{test}、\texttt{multiprocessor}、\texttt{asymptotic}、``The factor $\rho$''、``in particular'' 等用词；(5) 统一文献 [19] 格式、Table 1 改用 \texttt{booktabs} 三线表、4 张配图统一为 RGB / 300 DPI，并在纯净投稿版开启可选行号 \texttt{lineno}。}
+\revwhy{[Rev \#1,\#25,\#29 · 模板迁移与摘要/首页说明]}{(1) 从 Springer \texttt{svjour3} 迁移为 Elsevier \texttt{elsarticle}（目标期刊 \textit{Information and Computation}），使用 \texttt{elsarticle-num} 按引用顺序编号、\texttt{amsthm} 自动证毕并修正附录引用以免出现 ``Appendix Appendix A''；(2) 首页脚注披露 RTSS 2021 会议初版~\cite{liu2021tighter}（期刊扩展稿规范要求），并补全 4 个单位的城市、州与邮编信息；(3) 文末按期刊要求保留基金致谢（\texttt{Acknowledgements}）与生成式 AI 使用声明，并清理其余非必需注释块；(4) 摘要精简措辞使其完整落于第 1 页并修正 \texttt{test}、\texttt{multiprocessor}、\texttt{asymptotic}、``The factor $\rho$''、``in particular'' 等用词；(5) 统一文献 [19] 格式、Table 1 改用 \texttt{booktabs} 三线表、4 张配图统一为 RGB / 300 DPI，并在纯净投稿版开启可选行号 \texttt{lineno}。}
 
 \section{Introduction}
 \label{sec:introduction}
@@ -966,17 +966,6 @@ Finally, we prove that the objective value is preserved. This follows from \revt
 Altogether, \textbf{Claim 2 also holds} and the lemma is proven.
 \end{proof}
 \revwhy{[Rev \#12,\#23,\#25,\#26 · 结论与附录 A 细节修正]}{第 6 节将 ``\texttt{series}'' 统一为 ``\texttt{sequence}'' 并润色措辞；附录 A 基本保持原稿原貌，仅保留 5 处确定笔误/符号修正：``\texttt{Lemmas 2, 3, 7, and 8}''、正体 ``\texttt{subject to}''、下标 $\pint,\mathbb{Q}_+$、断言 1 主谓一致 ``\texttt{remain}$\to$\texttt{remains}'' 以及断言 2 漏撇号 $dbf^*(\tau,d'_n)\to dbf^*(\tau',d'_n)$。}
-
-%% Optional end-matter sections (uncomment and confirm with all co-authors if needed)
-%
-% \section*{CRediT authorship contribution statement}
-% (Authors to complete CRediT roles in Editorial Manager or here, e.g., Conceptualization, Methodology, Formal analysis, Software, Writing -- original draft, Writing -- review \& editing.)
-%
-% \section*{Declaration of competing interest}
-% The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
-%
-% \section*{Data availability}
-% All data analyzed during this study are included explicitly within this article (notably the witness period vectors in the proof of Theorem~\ref{th:lowerbound}). A companion Python verification script (\texttt{verify\_witness.py}) is available at \url{https://github.com/HanbinYang-DUT/partitioned-edf-speedup-factor/blob/main/verify_witness.py}. No external datasets were generated or required.
 
 \section*{\rev{Acknowledgements}}
 \rev{This work was supported by the National Natural Science Foundation of China (12471338, 12461011, and 12371363), and the LiaoNing Revitalization Talents Program (XLYC2403125).} \revtag{Rev \#33}

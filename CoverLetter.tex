@@ -1,0 +1,73 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[top=0.56in,bottom=0.52in,left=0.72in,right=0.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,urlcolor=linkblue,linkcolor=linkblue]{hyperref}
+
+\definecolor{linkblue}{RGB}{24,78,136}
+\definecolor{rulegray}{RGB}{148,163,184}
+\definecolor{muted}{RGB}{71,85,105}
+
+\pagestyle{empty}
+\linespread{1.02}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+
+\begin{document}
+
+%% Header / Letterhead
+{\Large\bfseries Cover Letter}\hfill{\color{muted}\today}\\[-4pt]
+{\color{rulegray}\rule{\textwidth}{0.8pt}}
+
+\vspace{4pt}
+
+\textbf{To:} The Editor-in-Chief, \textit{Information and Computation} (Elsevier)\\[2pt]
+\textbf{Manuscript:} \textit{``Revisiting the Speedup Factor of Partitioned EDF''}\\[2pt]
+\textbf{Authors:} Xin Han, Hanbin Yang, Zizhao Chen, Zhishan Guo, and Xingwu Liu
+
+\vspace{4pt}
+
+Dear Editor-in-Chief,
+
+We are pleased to submit our manuscript entitled \textit{``Revisiting the Speedup Factor of Partitioned EDF''} for consideration for publication in \textit{Information and Computation}.
+
+This paper investigates the relaxation factor $\rho$---the speedup factor of uniprocessor schedulability testing via the piecewise-linear approximate demand bound function---and its direct connection to the speedup factor of Deadline-Monotonic Partitioned-EDF ($\mathrm{P}^{DM}$-EDF) for constrained-deadline sporadic tasks on identical multiprocessors. Building directly on the analytical framework established in \textit{Information and Computation} (Liu et al., Vol.~279, 2021, 104743), we narrow the range of $\rho$ from $[1.5, 14/9]$ to $(1.5027, 1.5380)$. The improved lower bound disproves the longstanding conjecture that $\rho = 1.5$, and the overall gap between the lower and upper bounds is reduced by over $36\%$.
+
+\vspace{2pt}
+\textbf{Summary of Extensions over the IEEE RTSS 2021 Preliminary Version}
+
+A preliminary version of this work appeared in the \textit{Proceedings of the 42nd IEEE Real-Time Systems Symposium (RTSS 2021)}, pp.~431--440 (DOI:~\href{https://doi.org/10.1109/RTSS52674.2021.00046}{10.1109/RTSS52674.2021.00046}). The present journal manuscript substantially extends the conference version in the following four respects:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=2.5pt,topsep=1.5pt,parsep=0pt]
+  \item \textbf{Stronger lower bound and $5\times$ smaller explicit witness:} We improve the lower bound on $\rho$ from $1.5026$ to $1.5027$ via a two-step lifting and local-tuning construction on $32$ tasks (Theorem~1), backed by exact rational verifications of the auxiliary scores and utilization bounds. Moreover, we reduce the size of the explicit constrained-deadline witness achieving this bound fivefold, from $5 \times 10^5$ tasks in RTSS~2021 to $10^5$ tasks (Corollary~2).
+
+  \item \textbf{Complete, self-contained proofs of omitted lemmas:} We provide full, rigorous proofs for all core upper-bound lemmas whose proofs were omitted from the conference version due to page limitations (Lemmas~8, 9, 10, and~12 in RTSS~2021, corresponding to Lemmas~7, 8, 9, and~11 in the present manuscript).
+
+  \item \textbf{Explicit finite-$n$ error bounds replacing unproved asymptotics:} Throughout Section~5, we replace the qualitative $o(1)$ error terms of RTSS~2021 with explicit, uniform $O(1/n)$ finite-$n$ upper bounds (Lemmas~11--13) and establish Theorem~2 directly via the nearly increasing property of $\{\eta_n\}$ (Lemma~4). This completely eliminates the reliance on the unproved limit-convergence lemma (Lemma~14 in RTSS~2021).
+
+  \item \textbf{Analytical integral evaluation and reproducible verification:} We derive an exact closed-form analytical evaluation of the upper-bound integral in Lemma~13 in place of the numerical software (Mathematica) computation used in RTSS~2021, fix minor rounding and editorial issues (including correcting the gap-reduction percentage from $33\%$ to over $36\%$ and replacing the downward rounding of $496/1875$ from $0.2645$ to the valid upper bound $0.26454$), and refine the exposition, Appendix~A, and figures throughout. In addition, we provide a zero-dependency Python verification script (\href{https://github.com/HanbinYang-DUT/partitioned-edf-speedup-factor/blob/main/verify_witness.py}{\texttt{verify\_witness.py}}, linked in Theorem~1) that confirms all witness vectors, feasibility checks up to $t = 13{,}479{,}872$, Table~1, and upper-bound constants in under $2$~seconds.
+\end{enumerate}
+
+\vspace{2pt}
+\textbf{Submission Declarations}
+
+The preliminary RTSS~2021 conference version is properly cited and disclosed on the title page. This manuscript is original, is not currently under consideration for publication elsewhere, and complies with the journal's disclosure requirements regarding funding and the use of generative AI for language and readability. All authors have reviewed and approved the final manuscript, have no competing interests to declare, and agree to its submission to \textit{Information and Computation}, including the updated author list and corresponding authorship relative to the RTSS~2021 preliminary version.
+
+Thank you very much for your time and consideration. We look forward to hearing from you.
+
+\vspace{1pt}
+
+Sincerely,
+
+\vspace{6pt}
+
+\textbf{Xingwu Liu} (Corresponding Author)\\
+School of Mathematical Sciences, Dalian University of Technology\\
+Dalian, 116024, China\\
+Email: \href{mailto:liuxingwu@dlut.edu.cn}{\texttt{liuxingwu@dlut.edu.cn}}
+
+\end{document}
