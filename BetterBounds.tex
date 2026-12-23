@@ -84,7 +84,7 @@ Although earliest-deadline-first (EDF) is optimal for uniprocessor schedulabilit
 
 This paper improves the range of $\rho$ to $(1.5027, 1.5380)$, disproving the conjecture that $\rho=1.5$.
 Our key technique constructs an auxiliary function larger than the approximate demand bound function while keeping the supremum $\rho$ unchanged.
-This resolves the dilemma that beating the lower bound $1.5$ requires extremely large task sets, which are difficult to analyze. This technique enables us to disprove $1.5$ with only eight tasks and sheds light on future work in transferring and downsizing task sets and deriving utilization-bound-based tests for various workload abstraction models.
+This resolves the dilemma that beating the lower bound $1.5$ requires extremely large task sets, which are difficult to analyze. This technique enables us to disprove $\rho=1.5$ with only eight tasks and sheds light on future work in transferring and downsizing task sets and deriving utilization-bound-based tests for various workload abstraction models.
 \end{abstract}
 
 %% Research highlights (uncomment only if submitting highlights inside the PDF;
@@ -111,22 +111,22 @@ Sporadic tasks \sep Resource augmentation bound \sep Partitioned scheduling \sep
 
 Given a finite set of constrained-deadline sporadic tasks, each sequentially releasing infinitely many jobs, the mission of real-time scheduling is to allocate computing resources so that all the jobs complete their executions in a timely manner. It is long-known that EDF is optimal in terms of uniprocessor schedulability~\cite{LL73,Dertouzos74}, i.e., if a task set has a feasible schedule, then all deadlines can be met under EDF priority settings. However, conducting the schedulability test that judges whether the set is schedulable by EDF on a uniprocessor platform is co-NP-hard~\cite{eisenbrand2010edf} for constrained/arbitrary-deadline task sets, and even when total utilization is capped strictly below 1~\cite{pontus2015edf}. Although there exists a pseudo-polynomial-time approach~\cite{baruah1990preemptively}, and attempts have been made to transform the problem (e.g., \cite{bini2008uniprocessor}), the hardness result implies that it is impossible to decide EDF schedulability exactly in polynomial time, unless $\mathrm{P}=\mathrm{NP}$.
 
-As a result, approximation algorithms that run in polynomial time have been actively studied~\cite{DevillersG00,albers2004event,BaruahG08,DavisTGDPC18}. Usually, these approximation algorithms are {\em pessimistic}, i.e., always deciding ``No'' unless some sufficient condition of schedulability is met. The performance of such an algorithm can be measured by the {\em speedup factor}~\cite{KalyanasundaramP00}, also known as the resource augmentation bound, which is the smallest $s\ge 1$ such that whenever the algorithm decides ``No'' with processor speed 1, the task set is not schedulable with processor speed $1/s$. Although potential concerns were raised recently~\cite{chenLIPIcs2017,Guo_Dagstuhl2017,Awgural2018}, the speedup factor has become a standard theoretical tool for evaluating schedulability tests~\cite{8082488}.
+As a result, approximation algorithms that run in polynomial time have been actively studied~\cite{DevillersG00,albers2004event,BaruahG08,DavisTGDPC18}. Usually, these approximation algorithms are {\em pessimistic}, i.e., always deciding ``No'' unless some sufficient condition of schedulability is met. The performance of such an algorithm can be measured by the {\em speedup factor}~\cite{KalyanasundaramP00}, also known as the resource augmentation bound, which is the smallest $s\ge 1$ such that whenever the algorithm decides ``No'' with processor speed 1, the task set is not schedulable with processor speed $1/s$. Although potential concerns were raised in the literature~\cite{chenLIPIcs2017,Guo_Dagstuhl2017,Awgural2018}, the speedup factor has become a standard theoretical tool for evaluating schedulability tests~\cite{8082488}.
 
 Since a fully polynomial-time approximation scheme (FPTAS) with speedup factor $1+\epsilon$ exists for uniprocessors~\cite{albers2004event}, attention has been shifting towards multiprocessors, especially partitioned scheduling, where each task is scheduled on a dedicated processor. Although it remains NP-hard to determine schedulability of partitioned scheduling even for the implicit-deadline case (where the relative deadline of each task equals its period), partitioned scheduling has been a hot topic due to its simplicity and wide applicability to industrial systems. Deadline-Monotonic Partitioned-EDF (P$^{DM}$-EDF for short) proposed by Baruah and Fisher~\cite{baruah2005partitioned} uses a partially linear approximation of the demand bound function to determine per-core schedulability. It is the best-known polynomial-time partitioned scheduling algorithm in terms of resource efficiency. However, determining its speedup factor has been a long-term challenge.
 
 A milestone is that the speedup factor of P$^{DM}$-EDF for constrained-deadline tasks on identical multiprocessors is proven to be at most $1+\rho -\frac{1}{m}$~\cite{baruah2005partitioned,chen2011resource}. Here $m$ is the number of processors and $\rho$, called the relaxation factor as in \cite{LIU2021104743}, is the speedup factor of uniprocessor schedulability testing by the piecewise-linear \emph{approximate demand bound function}~\cite{albers2004event} (see Formula~\eqref{eqn:new_feasible} for a formal definition). The connection between $\rho$ and multiprocessor scheduling was further strengthened by Chen and Chakraborty (Theorem 2, \cite{chen2011resource}), who implicitly proved that the lower bound of the speedup factor of P$^{DM}$-EDF with a random fitting strategy (instead of first-fit, as originally proposed by Baruah and Fisher) is asymptotically equal to $1+\rho$. Hence, $\rho$ in itself deserves a thorough investigation.
 
-Great progress has been made to estimate $\rho$. For constrained-deadline tasks, $\rho$ is upper bounded by $2$ by Baruah and Fisher~\cite{baruah2005partitioned} in 2005, by $1.6322$ by Chen and Chakraborty~\cite{chen2011resource} in 2011, and by $14/9$ by Han et al.~\cite{han2018rtss} in 2018, which is the best known result so far. In~\cite{LIU2021104743}, Liu et al. further showed that the upper bound $14/9$ remains valid for arbitrary-deadline tasks. The lower bound is more challenging. Since Chen and Chakraborty~\cite{chen2011resource} obtained an asymptotic lower bound of $3/2$ over a decade ago, no improvement has appeared. Actually, it has been conjectured that this lower bound is tight (oral at the presentation of~\cite{chen2011resource} and written in~\cite{LIU2021104743,han2018rtss,hanguo2018}).
+Great progress has been made to estimate $\rho$. For constrained-deadline tasks, $\rho$ was upper-bounded by $2$ by Baruah and Fisher~\cite{baruah2005partitioned} in 2005, by $1.6322$ by Chen and Chakraborty~\cite{chen2011resource} in 2011, and by $14/9$ by Han et al.~\cite{han2018rtss} in 2018, which was the best-known result prior to this work. In~\cite{LIU2021104743}, Liu et al. further showed that the upper bound $14/9$ remains valid for arbitrary-deadline tasks. The lower bound is more challenging. Since Chen and Chakraborty~\cite{chen2011resource} obtained an asymptotic lower bound of $3/2$ over a decade ago, no improvement has appeared. Actually, it has been conjectured that this lower bound is tight (oral at the presentation of~\cite{chen2011resource} and written in~\cite{LIU2021104743,han2018rtss,hanguo2018}).
 
 This paper further narrows the range of the relaxation factor $\rho$, hence better estimating the speedup factor of Partitioned-EDF. Our main contributions are threefold.
 
 \begin{enumerate}
 \item We prove a new lower bound of $1.5027$ for $\rho$, which improves upon the bound $1.5$ established over a decade ago~\cite{chen2011resource}. Since it has been believed that $\rho=1.5$, the significance of our finding mainly lies in that this conjecture is disproven and a reasonable new conjecture is called for. As a corollary, in some settings (for example, when a random fitting strategy is used), the asymptotic lower bound of the speedup factor of P$^{DM}$-EDF for constrained-deadline tasks is improved from $2.5$ to $2.5027$.
 
-\item We improve the best existing upper bound of $\rho$ from $14/9$ to $1.5380$. Accordingly, the speedup factor of P$^{DM}$-EDF for constrained-deadline tasks is upper-bounded by $2.5380-\frac{1}{m}$ instead of $23/9-\frac{1}{m}$. Compared to the best known results, the gap between the lower and upper bounds is reduced by over $36\%$ (from $1/18$ to $0.0353$).
+\item We improve the best existing upper bound of $\rho$ from $14/9$ to $1.5380$. Accordingly, the speedup factor of P$^{DM}$-EDF for constrained-deadline tasks is upper-bounded by $2.5380-\frac{1}{m}$ instead of $23/9-\frac{1}{m}$. Compared to the best-known results, the gap between the lower and upper bounds is reduced by over $36\%$ (from $1/18$ to $0.0353$).
 
-\item We propose a counter-intuitive approach to analyzing speedup factors of schedulability testing. An auxiliary function is constructed that enlarges the approximate demand bound function while preserving the supremum, enabling us to observe tighter lower bounds with small task sets. Using this method, we disprove the $1.5$ lower bound of $\rho$ by a set of eight tasks (found by brute-force search) and further establish $\rho > 1.5027$ with a set of $32$ tasks. In contrast, using the original approximate demand bound function directly, the minimal task set we construct to reach the new lower bound $1.5027$ has size $10^5$ (and even surpassing $1.5$ requires nearly two hundred tasks), which is currently impossible to find by brute-force search.
+\item We propose a counter-intuitive approach to analyzing speedup factors of schedulability testing. An auxiliary function is constructed that enlarges the approximate demand bound function while preserving the supremum, enabling us to observe tighter lower bounds with small task sets. Using this method, we disprove the tightness of the $1.5$ lower bound of $\rho$ using a set of eight tasks (found by brute-force search) and further establish $\rho > 1.5027$ with a set of $32$ tasks. In contrast, using the original approximate demand bound function directly, the minimal task set we construct to reach the new lower bound $1.5027$ has size $10^5$ (and even surpassing $1.5$ requires nearly two hundred tasks), which is currently impossible to find by brute-force search.
 \end{enumerate}
 
 The rest of the paper is organized as follows. Sections~\ref{sec:model} and~\ref{sec:prelim} provide the models, notation, and preliminary results. Section~\ref{sec:lowerbound} proves the lower bound $1.5027$ of $\rho$, while Section~\ref{sec:upper} improves the upper bound of $\rho$ to $1.5380$. Section~\ref{sec:conclusion} concludes the work and points out future directions. \ref{app:lemma} presents the normalizing lemma.
@@ -142,7 +142,7 @@ The rest of the paper is organized as follows. Sections~\ref{sec:model} and~\ref
 \item[$\mathbb{Q}_+$:] the set of positive rational numbers.
 %\item[$\nreal$:] the set of non-negative real numbers.
 \item[$\bvec{p}$:] a vector (the $i$-th entry is often denoted by $p_i$).
-\item[$\{x_i\}_{i\in \mathcal{I}}$:] \quad a sequence on the index set $\mathcal{I}$, or written as $\{x_i\}$ when the index set is clear in context.
+\item[$\{x_i\}_{i\in \mathcal{I}}$:] a sequence on the index set $\mathcal{I}$, or written as $\{x_i\}$ when the index set is clear in context.
 \end{description}
 
 Throughout this paper, $f:\real\rightarrow\pint\cup\{0\}$ and $f^*:\real\rightarrow\preal\cup\{0\}$ are functions such that for any $x\in\real$,
@@ -194,7 +194,7 @@ Based on $\rho(\tau)$, \emph{the relaxation factor} $\rho$ is defined to be
 Intuitively, $\rho$ indicates how much the approximate demand bound function deviates from machine capacity. As shown in~\cite{LIU2021104743}, taking the supremum over all $\tau\in\mathcal{F}$ of $\sup_{t\in\preal}\frac{dbf^*(\tau,t)}{t}$ is equivalent to evaluating $\rho(\tau)$ at $d=\max_{1\le i\le n}d_i$ as in~\eqref{eqn:rho}. Note also that $\mathcal{F}_n$ encompasses arbitrary-deadline task sets; we will show that our new bounds $(1.5027,1.5380)$ on $\rho$ remain valid when restricted to constrained-deadline task sets as well as for arbitrary-deadline task sets.
 
 \begin{lemma}[\cite{baruah2005partitioned,chen2011resource,LIU2021104743,han2018rtss}]\label{le:speedupfactor}
-The speedup factor of P$^{DM}$-EDF on constrained-deadline task sets is at most $1 + \rho-\frac{1}{m}$, where $m$ is the number of processors.
+The speedup factor of \textup{P}$^{DM}$-\textup{EDF} on constrained-deadline task sets is at most $1 + \rho-\frac{1}{m}$, where $m$ is the number of processors.
 \end{lemma}
 
 Hence the speedup factor of P$^{DM}$-EDF is tightly connected to the relaxation factor $\rho$.
@@ -230,7 +230,7 @@ As a result, Condition~\eqref{eqn:oldfeasible} is satisfied.
 
 \textbf{Notation}: for any $n\in\pint$, let \[\mathcal{P}_n=\{\bvec{p}\in\pint^n: \bvec{p}\textrm{ satisfies Condition~\eqref{con:feasible}}\}\] and $\mathcal{P}=\cup_{n\in\pint}\mathcal{P}_n$.
 
-Han et al.~\cite{han2018rtss} and Liu et al.~\cite{LIU2021104743} implicitly showed that to compute $\rho$, it is enough to only consider task sets of the form $\tau(\bvec{p})$. It is explicitly claimed in Lemma~\ref{lemma:integer-form} in \ref{app:lemma} for self-containment without distracting the reader's attention.
+Han et al.~\cite{han2018rtss} and Liu et al.~\cite{LIU2021104743} implicitly showed that to compute $\rho$, it is enough to only consider task sets of the form $\tau(\bvec{p})$. It is explicitly claimed in Lemma~\ref{lemma:integer-form} in \ref{app:lemma} for completeness without distracting the reader's attention.
 
 \textbf{Notation}: for any $n\in \pint$ and $\bvec{p}\in\pint^n$, let \[\xi(\bvec{p})=\sum_{1\le i\le n}\frac{n-i}{n p_i}.\] On this basis, let \[\xi_n=\sup_{\bvec{p}\in \mathcal{P}_n}\xi(\bvec{p})\textrm{ for any }n\in \pint \textrm{ and }\xi=\sup_{n\in \pint}\xi_n.\]
 
@@ -248,7 +248,7 @@ For any $n\in\pint$ and $\bvec{p}\in\pint^n$, by definition of $\tau(\bvec{p})$ 
  = 1+\xi(\bvec{p}).
 \end{align*}
 
-As a result, by Lemmas~\ref{lemma:integer-form} and~\ref{le:rhobyxi},
+As a result, by Lemmas~\ref{le:rhobyxi} and~\ref{lemma:integer-form},
 \[
 \rho = \sup_{\bvec{p}\in\mathcal{P}}\rho(\tau(\bvec{p})) = 1+\sup_{n\in\pint} \sup_{\bvec{p}\in \mathcal{P}_n}\xi(\bvec{p}) = 1+\xi.
 \]
@@ -295,7 +295,7 @@ which is immediately implied by the following lemma.
 For any $n\in \pint$ and $\bvec{p}\in \mathcal{P}_n$, we have \[\sum_{i=1}^n \frac{1}{p_i}\le 1.\]
 \end{lemma}
 
-We proceed to prove the critical fact that the two sequences share the same supremum, i.e., $\eta=\xi$ (Lemma \ref{le:preservesup}). As a basis, we prove the following Lemma \ref{le:increasing}, which intuitively means that $\{\eta_n\}_{n\in\pint}$ is \emph{nearly increasing}.
+We proceed to prove the critical fact that the two sequences share the same supremum, i.e., $\eta=\xi$ (Lemma~\ref{le:preservesup}). As a basis, we prove the following Lemma~\ref{le:increasing}, which intuitively means that $\{\eta_n\}_{n\in\pint}$ is \emph{nearly increasing}.
 
 \begin{lemma}\label{le:increasing}
 $\eta_{kn}\ge \eta_n$ for any $n,k\in\pint$.
@@ -339,7 +339,7 @@ Step 2. We show that $\eta_{kn}$ is sufficiently large.
 Because $\bvec{p}\in \mathcal{P}_n$ is arbitrarily chosen, we have $\eta_{kn} \ge \sup_{\bvec{p}\in \mathcal{P}_n}\eta(\bvec{p})=\eta_n$.
 \end{proof}
 
-An interesting fact is that enlarging $\{\xi_n\}_{n\in\pint}$ to $\{\eta_n\}_{n\in\pint}$ preserves the supremum, as shown in Lemma \ref{le:preservesup}.
+An interesting fact is that enlarging $\{\xi_n\}_{n\in\pint}$ to $\{\eta_n\}_{n\in\pint}$ preserves the supremum, as shown in Lemma~\ref{le:preservesup}.
 
 \begin{lemma}\label{le:preservesup}
 $\xi=\eta$.
@@ -353,7 +353,7 @@ Next we prove that $\xi \ge \eta$, which is equivalent to $\xi \ge \eta -\epsilo
 Arbitrarily fix $\epsilon >0$.
 By definition of supremum, there is an $n_0\in\pint$ such that
 $\eta_{n_0} \ge \eta - \frac{\epsilon}{2}$.
-By Lemma \ref{le:increasing}, for any $k\in\pint$, we have
+By Lemma~\ref{le:increasing}, for any $k\in\pint$, we have
 \begin{equation}
 \eta_{kn_0} \ge \eta_{n_0} \ge \eta - \frac{\epsilon}{2}. \label{fo:bigsubsequence}
 \end{equation}
@@ -376,7 +376,7 @@ $\xi>0.5027$.
 \end{theorem}
 
 \begin{proof}
-By Lemma \ref{le:preservesup}, it suffices to show that
+By Lemma~\ref{le:preservesup}, it suffices to show that
 $\eta(\bvec{p})>0.5027$ for some $\bvec{p}\in\mathcal{P}$. This is done in two steps.
 
 Step 1. Find $\bvec{p}'\in\mathcal{P}_8$ satisfying $\eta(\bvec{p}')>0.5$.
@@ -392,21 +392,21 @@ Let $n=8,k=4$. Then $nk=32$. As in Formula~\eqref{eq:p_and_q}, define $\bvec{p}'
 p''_j=kp'_{\left\lceil \frac{j}{k}\right\rceil} \textrm{ for any }1\le j\le 32.
 \end{equation}
 
-The proof of Lemma \ref{le:increasing} indicates that \[\bvec{p}''\in\mathcal{P}_{32} \textrm{ and }\eta(\bvec{p}'')=\eta(\bvec{p}')>0.5.\]
+The proof of Lemma~\ref{le:increasing} indicates that \[\bvec{p}''\in\mathcal{P}_{32} \textrm{ and }\eta(\bvec{p}'')=\eta(\bvec{p}')>0.5.\]
 
 Then, by locally tuning $\bvec{p}''$, we get $\bvec{p}\in\pint^{32}$ which differs from $\bvec{p}''$ only in the last 4 entries. Specifically, $p_i=p''_i$ for $1\le i\le 28$, $p_{29}=44,p_{30}=46,p_{31}=45,p_{32}=185$. Again, direct rational calculation gives $\eta(\bvec{p}) = \frac{1204693}{2396416} > 0.502705$ and $\sum_{i=1}^{32} \frac{1}{p_i} < 1$, and by the same reasoning we can computationally verify that $\bvec{p}$ satisfies Condition~\eqref{con:feasible} for integers $1 \le t \le \mathrm{LCM}(\bvec{p})+32 = 13479872 < 1.5\times 10^7$.\footnote{A self-contained Python verification script confirming all witness vectors, feasibility checks, and numerical constants in this paper is available at \url{https://github.com/HanbinYang-DUT/partitioned-edf-speedup-factor/blob/main/verify_witness.py}.}
 
 The theorem thus holds.
 \end{proof}
 
-Combining Theorem \ref{th:lowerbound} and Corollary \ref{coro:rhobyxi}, we get $\rho>1.5027$, disproving the conjecture that the lower bound 1.5 of $\rho$ is tight. We can go one step further, showing that $\rho>1.5027$ remains true for constrained-deadline task sets. This is stated in the following corollary.
+Combining Theorem~\ref{th:lowerbound} and Corollary~\ref{coro:rhobyxi}, we get $\rho>1.5027$, disproving the conjecture that the lower bound 1.5 of $\rho$ is tight. We can go one step further, showing that $\rho>1.5027$ remains true for constrained-deadline task sets. This is stated in the following corollary.
 
 \begin{corollary}\label{co:constrained}
 There is a constrained-deadline task set $\tau\in\mathcal{F}$ such that $\rho(\tau)>1.5027$.
 \end{corollary}
 
 \begin{proof}
-Let $\epsilon=5\times10^{-6},n=32,k=3125,m=kn=10^5$. Recall the vector $\bvec{p}\in\mathcal{P}_{32}$ in the proof of Theorem \ref{th:lowerbound}. As in Formula~\eqref{eq:p_and_q}, define
+Let $\epsilon=5\times10^{-6},n=32,k=3125,m=kn=10^5$. Recall the vector $\bvec{p}\in\mathcal{P}_{32}$ in the proof of Theorem~\ref{th:lowerbound}. As in Formula~\eqref{eq:p_and_q}, define
 $\bvec{q}\in\pint^{m}$ such that
 \begin{equation}\label{eq:qp_mapping2}
 q_j=kp_{\left\lceil \frac{j}{k}\right\rceil} \textrm{ for any }1\le j\le m.
@@ -414,7 +414,7 @@ q_j=kp_{\left\lceil \frac{j}{k}\right\rceil} \textrm{ for any }1\le j\le m.
 
 We will prove that the task set $\tau(\bvec{q})$ meets the requirement of the corollary.
 
-First, by Step 1 of the proof of Lemma \ref{le:increasing}, $\bvec{q}\in\mathcal{P}$ because $\bvec{p}\in\mathcal{P}$. Hence, $\tau(\bvec{q})\in\mathcal{F}$.
+First, by Step 1 of the proof of Lemma~\ref{le:increasing}, $\bvec{q}\in\mathcal{P}$ because $\bvec{p}\in\mathcal{P}$. Hence, $\tau(\bvec{q})\in\mathcal{F}$.
 
 Second, one can directly check that $p_i>i$ for any $1\le i\le n$. Then, for any $1\le j\le m$,
 \begin{align*}
@@ -428,9 +428,9 @@ Finally, by definition of $\xi(\bvec{q})$ and $\eta(\bvec{q})$,
 \begin{align*}
 \xi(\bvec{q})
 &= \eta(\bvec{q})-\sum_{1\le j\le m}\frac{1}{2mq_j}\\
-&\ge \eta(\bvec{q})-\frac{1}{2m} \quad\textrm{(by Lemma \ref{le:smallslope})}\\
+&\ge \eta(\bvec{q})-\frac{1}{2m} \quad\textrm{(by Lemma~\ref{le:smallslope})}\\
 &= \eta(\bvec{q})-\epsilon\quad\textrm{(by definition of $\epsilon$ and $m$)}\\
-&=\eta(\bvec{p})-\epsilon \quad\textrm{(by Step 2 of the proof of Lemma \ref{le:increasing})}\\
+&=\eta(\bvec{p})-\epsilon \quad\textrm{(by Step 2 of the proof of Lemma~\ref{le:increasing})}\\
 &> 0.502705-\epsilon=0.5027.
 \end{align*}
 As a result, we have $\rho(\tau(\bvec{q}))=1+\xi(\bvec{q})>1.5027$.
@@ -451,7 +451,7 @@ Our basic idea comes from the observation that for $\bvec{p}\in\pint^n$,
 \end{equation}
  The summation domain of the right-hand side is the triangular area in Fig.~\ref{fig:domain}(a). As illustrated in Fig.~\ref{fig:domain}(b), we can decompose the domain into three sub-areas $A_1,A_2,A_3$ by the curve $k=\phi_c(i)$ (defined below) and the line $i+k=cn$, where $1/2<c<1$ is a controllable parameter whose value will be determined later. The value of $\xi(\bvec{p})$ is accordingly decomposed into $\xi(\bvec{p})=\sum_{j=1}^3 B_j$, where $B_j=\sum_{(i,k)\in A_j} \frac{1}{np_i}$ for $1\le j\le 3$. Then it suffices to upper-bound each $B_j$ separately.
 
- When $c$ is close to 1, it is easy to get an upper bound of $B_1$ with small error. When $\phi_c(\cdot)$ is a quadratic convex function, we can tightly upper-bound $B_3$ via a swapping argument. The main difficulty lies in estimating $B_2$, due to its elusive maximizer. Fortunately, the value $B_2$ turns out to be very small when $c$ is properly chosen. This means that even a moderately loose upper bound on $B_2$ works, since it will not incur significant accumulated error to the final result.
+ When $c$ is close to 1, it is easy to get an upper bound of $B_1$ with small error. When $\phi_c(\cdot)$ is a quadratic convex function, we can tightly upper-bound $B_3$ via a swapping argument. The main difficulty lies in estimating $B_2$, due to its elusive maximizer. Fortunately, the value $B_2$ turns out to be very small when $c$ is properly chosen. This means that even a moderately loose upper bound on $B_2$ works, since it will not introduce significant accumulated error into the final result.
 
  The flow of the proofs in this section is shown in Fig.~\ref{fig:flow}.
 
@@ -467,7 +467,7 @@ Our basic idea comes from the observation that for $\bvec{p}\in\pint^n$,
   \caption{The flow of the proofs in Section~\ref{sec:upper} (where Lemmas~\ref{le:decompose}, \ref{le:squaresum}, and \ref{le:restsum} are combined via Lemmas~\ref{le:individualupperbound} and \ref{le:increasing} to obtain Theorem~\ref{th:upperbound}).}\label{fig:flow}
 \end{figure}
 
-First of all, we formalize the decomposition as in Lemma \ref{le:decompose}, where the three terms on the right-hand side correspond to $B_1,B_2,B_3$ respectively. It involves two functions $\phi_{c}$ and $\psi_{c}$ which are defined such that for any $x\in\real$,
+First of all, we formalize the decomposition as in Lemma~\ref{le:decompose}, where the three terms on the right-hand side correspond to $B_1,B_2,B_3$ respectively. It involves two functions $\phi_{c}$ and $\psi_{c}$ which are defined such that for any $x\in\real$,
 \[\phi_{c}(x)=\frac{c(n-x)^2}{n}, \qquad \psi_{c}(x)=(2c-1)x - \frac{cx^2}{n}.\]
 
 Let $c_1=2-\frac{1}{c}$. It satisfies $0<c_1<c$ since $1/2<c<1$. We can further observe that $\psi_{c}(x)+\phi_{c}(x)=cn-x$, and $\psi_c(x) \ge 0$ if $0 \le x \le c_1 n$, whereas $\psi_c(x) < 0$ otherwise.
@@ -480,7 +480,7 @@ For any $n\in\pint$, $\bvec{p}\in\mathcal{P}_n$, and $1/2 < c < 1$, it holds tha
 \begin{proof}
 By definition of $\xi(\bvec{p})$, \[\xi(\bvec{p})=\sum_{i=1}^n \frac{n-i}{n p_{i}}=\sum_{i=1}^n \frac{n-cn}{n p_{i}}+\sum_{i=1}^n \frac{cn-i}{n p_{i}}.\]
 
-On the one hand, by Lemma \ref{le:smallslope},
+On the one hand, by Lemma~\ref{le:smallslope},
 \[\sum_{i=1}^n \frac{n-cn}{n p_{i}}=(1-c)\sum_{i=1}^n \frac{1}{p_{i}}\le 1-c.\]
 
 On the other hand,
@@ -574,7 +574,7 @@ p_{i}+i
 Thus, $p_i \ge n - i + |S_i|$.
 \end{proof}
 
-A technical lemma will be needed, which enables us to tightly upper-bound $B_3$.
+A technical lemma will be needed, which enables us to tightly upper-bound $B_3$ (and, via Lemma~\ref{le:partialslope}, $B_2$).
 \begin{lemma}\label{le:swapping}
 Arbitrarily fix $m\in\pint$ and $\bvec{x},\bvec{y} \in \preal^m$. Assume that $\bvec{x},\bvec{y}$ are non-decreasing, namely, $x_i \le x_{i+1}$ and $y_i \le y_{i+1}$ for any $1 \le i < m$. Let $(k_1,k_2,\dots,k_m)$ be an arbitrary permutation over $\{1,2,\dots,m\}$.
 Then
@@ -659,10 +659,10 @@ Then we have
 \begin{align*}
 \sum_{i=1}^{\lfloor cn \rfloor}\frac{\phi_{c}(i)}{n p_{i}}
 &=\frac{c}{n^2}\sum_{i=1}^{\lfloor cn \rfloor}\frac{(n-i)^2}{p_{i}}\\
-&\le\frac{c}{n^2}\sum_{i=1}^{\lfloor cn \rfloor}\frac{(n-i)^2}{n-i+|S_{i}|} \quad \textrm{(by Lemma \ref{le:boundpbyalpha})}\\
+&\le\frac{c}{n^2}\sum_{i=1}^{\lfloor cn \rfloor}\frac{(n-i)^2}{n-i+|S_{i}|} \quad \textrm{(by Lemma~\ref{le:boundpbyalpha})}\\
 &\le\frac{c}{n^2}\sum_{i=1}^{\lfloor cn \rfloor}\frac{(n-i)^2}{n-i+\beta_i} \quad \textrm{(by Inequality~\eqref{fo:meanvalue2-n})}\\
 &\le\frac{c}{n^2}\sum_{i=1}^{\lfloor cn \rfloor}\frac{(n-i)^2}{n-i+\alpha_{i}} \quad \textrm{(since }\alpha_{i}\le \beta_i\textrm{)}\\
-&\le\frac{c}{n^2}\sum_{i=1}^{\lfloor cn \rfloor}\frac{(n-i)^2}{n} \quad \textrm{(by Lemma \ref{le:betalowerbound})}\\
+&\le\frac{c}{n^2}\sum_{i=1}^{\lfloor cn \rfloor}\frac{(n-i)^2}{n} \quad \textrm{(by Lemma~\ref{le:betalowerbound})}\\
 &=c\sum_{i=1}^{\lfloor cn \rfloor}\left(1-\frac{i}{n}\right)^2\frac{1}{n}\\
 &\le c\sum_{i=1}^{\lfloor cn \rfloor}\int_{\frac{i-1}{n}}^{\frac{i}{n}}(1-x)^2dx \quad \textrm{(since $(1-x)^2$ is decreasing when $x\le 1$)}\\
 &\le c\int_0^c(1-x)^2dx\\
@@ -674,7 +674,7 @@ The lemma follows immediately.
 
 \subsection{Upper-bounding $\sum_{i=1}^{\lfloor c_1 n \rfloor} \frac{\psi_{c}(i)}{n p_{i}}$}
 
-One more technical lemma is needed. It is an extension of Lemma \ref{le:smallslope}, estimating the sum of $\frac{1}{p_i}$ over a general interval.
+One more technical lemma is needed. It is an extension of Lemma~\ref{le:smallslope}, estimating the sum of $\frac{1}{p_i}$ over a general interval.
 
 \begin{lemma}\label{le:partialslope}
 For any real numbers $0<a\le b<1$,
@@ -688,13 +688,13 @@ If $\lceil an \rceil > \lfloor bn \rfloor$, the sum on the left-hand side is emp
 \begin{align*}
 \sum_{i=\lceil an \rceil}^{\lfloor bn \rfloor}\frac{1}{p_{i}}
 &\le \sum_{i=\lceil an \rceil}^{\lfloor bn \rfloor}\frac{1}{n-i+|S_{i}|}
-\quad \textrm{(Lemma \ref{le:boundpbyalpha})}\\
+\quad \textrm{(Lemma~\ref{le:boundpbyalpha})}\\
 &\le \sum_{i=\lceil an \rceil}^{\lfloor bn \rfloor}\frac{1}{n-i+\beta_{\lfloor bn \rfloor-i+1}}
 \quad \textrm{(Inequality~\eqref{fo:meanvalue1-n})}\\
 &\le \sum_{i=\lceil an \rceil}^{\lfloor bn \rfloor}\frac{1}{n-i+\alpha_{\lfloor bn \rfloor-i+1}}
 \quad \textrm{($\beta_j\ge \alpha_{j}$)}\\
 &\le \sum_{i=\lceil an \rceil}^{\lfloor bn \rfloor}\frac{1}{n-i+\lfloor bn \rfloor-i+1}
-\quad \textrm{(Lemma \ref{le:betalowerbound})}\\
+\quad \textrm{(Lemma~\ref{le:betalowerbound})}\\
 &= \sum_{i=\lceil an \rceil}^{\lfloor bn \rfloor-1}\frac{1}{n+\lfloor bn \rfloor+1-2i}+\frac{1}{n-\lfloor bn \rfloor+1}\\
 &\le \sum_{i=\lceil an \rceil}^{\lfloor bn \rfloor-1}\int_{i}^{i+1} \frac{dx}{n+\lfloor bn \rfloor +1-2x} +\frac{1}{n-\lfloor bn \rfloor+1}\\
 &= \int_{\lceil an \rceil}^{\lfloor bn \rfloor} \frac{dx}{n+\lfloor bn \rfloor +1-2x} +\frac{1}{n-\lfloor bn \rfloor+1}\\
@@ -704,7 +704,7 @@ where the last inequality holds because the integrand is positive and increasing
 Set $A = n(1+b-2a)$ and $B = n(1-b)$. Since $0 < a \le b < 1$, we have $A \ge B > 0$, $n+\lfloor bn \rfloor-2\lceil an \rceil+1 \le A+1$, and $n-\lfloor bn \rfloor+1 \ge B+1 > 0$. Consequently $\frac{A+1}{B+1} \le \frac{A}{B} = \frac{1+b-2a}{1-b}$ and $\frac{1}{n-\lfloor bn \rfloor+1} \le \frac{1}{n(1-b)}$, giving the desired uniform bound.
 \end{proof}
 
-Now we use Lemma \ref{le:partialslope} to derive an upper bound of $B_2$. The key observation is that $B_2$ is a summation over the 2-dimensional domain in the left/right part of Fig.~\ref{fig:changeorder}. Changing the order of summation may help estimate the value of the sum, which is the basic idea of the proof.
+Now we use Lemma~\ref{le:partialslope} to derive an upper bound of $B_2$. The key observation is that $B_2$ is a summation over the 2-dimensional domain in the left/right part of Fig.~\ref{fig:changeorder}. Changing the order of summation may help estimate the value of the sum, which is the basic idea of the proof.
 \begin{lemma}\label{le:restsum}
 For any $1/2 < c < 1$, with $c_1 = 2 - \frac{1}{c}$ and $c_2 = \frac{(2c-1)^2}{4c}$,
 \begin{align*}
@@ -794,11 +794,11 @@ $\xi<0.5380$.
 \end{theorem}
 \begin{proof}
 
-Basic idea: Lemma \ref{le:individualupperbound} guarantees that $\xi_n<0.5380$ when $n$ is large. The case of small $n$ is guaranteed by the ``nearly increasing'' nature of $\{\eta_n\}_{n\in\pint}$.
+Basic idea: Lemma~\ref{le:individualupperbound} guarantees that $\xi_n<0.5380$ when $n$ is large. The case of small $n$ is guaranteed by the ``nearly increasing'' nature of $\{\eta_n\}_{n\in\pint}$.
 
-Specifically, we will again use the auxiliary sequence $\{\eta_n\}_{n\in\pint}$ in Section \ref{sec:lowerbound}.
+Specifically, we will again use the auxiliary sequence $\{\eta_n\}_{n\in\pint}$ in Section~\ref{sec:lowerbound}.
 
-First of all, by Formula~\eqref{fo:bigxi} and Lemma \ref{le:individualupperbound}, we have
+First of all, by Formula~\eqref{fo:bigxi} and Lemma~\ref{le:individualupperbound}, we have
 \begin{equation}
 \eta_n\le \xi_n+\frac{1}{2n}\le 0.53796 + \frac{1.95}{n} \quad \textrm{for any }n\in\pint. \label{fo:etanbound}
 \end{equation}
@@ -811,23 +811,23 @@ Take $N = 65000$. For any $n \ge N$, $\frac{1.95}{n} \le 0.00003$, so
 For any $n<N$, arbitrarily choose $k\in\pint$ such that $nk\ge N$. Then,
 \begin{align}
 \eta_n
-&\le\eta_{kn} \quad \textrm{(by Lemma \ref{le:increasing})}\nonumber\\
+&\le\eta_{kn} \quad \textrm{(by Lemma~\ref{le:increasing})}\nonumber\\
 &\le 0.53799 \quad \textrm{(by Formula~\eqref{fo:etanboundbig}).}\label{fo:etanboundsmall}
 \end{align}
 
-Combining Formulas \eqref{fo:etanboundbig} and \eqref{fo:etanboundsmall}, we get
+Combining Formulas~\eqref{fo:etanboundbig} and \eqref{fo:etanboundsmall}, we get
 \[\eta_n \le 0.53799 \quad \textrm{for any }n\in\pint.\]
 
 Therefore, $\xi=\sup_{n\in \pint}\xi_n\le \sup_{n\in \pint}\eta_n \le 0.53799 < 0.5380$.
 \end{proof}
 
 \begin{remark}
-Combining Theorem \ref{th:upperbound} and Corollary \ref{coro:rhobyxi}, we get $\rho<1.5380$. This upper bound of $\rho$ holds even for arbitrary-deadline tasks, since so do Lemmas 2, 3, 7, and 8 in \cite{LIU2021104743}. Then by Lemma \ref{le:speedupfactor}, we get an asymptotic upper bound of $2.5380$ for the speedup factor of P$^{DM}$-EDF on constrained-deadline tasks.
+Combining Theorem~\ref{th:upperbound} and Corollary~\ref{coro:rhobyxi}, we get $\rho<1.5380$. This upper bound of $\rho$ holds even for arbitrary-deadline tasks, since so do Lemmas 2, 3, 7, and 8 in \cite{LIU2021104743}. Then by Lemma~\ref{le:speedupfactor}, we get an asymptotic upper bound of $2.5380$ for the speedup factor of P$^{DM}$-EDF on constrained-deadline tasks.
 \end{remark}
 
 \section{Conclusion}\label{sec:conclusion}
-We narrow the potential range of the relaxation factor $\rho$ from $[1.5,\frac{14}{9}]$ to $(1.5027,1.5380)$.
-The new bounds are valid for both constrained-deadline and arbitrary-deadline tasks. Accordingly, the potential range of the speedup factor of (deadline-monotonic) partitioned-EDF (or, P$^{DM}$-EDF) is tightened, due to its connection with $\rho$. However, the new range of the speedup factor holds for constrained-deadline tasks only, since the connection with $\rho$ was established only in this case.
+We narrow the potential range of the relaxation factor $\rho$ from $[1.5,14/9]$ to $(1.5027,1.5380)$.
+The new bounds are valid for both constrained-deadline and arbitrary-deadline tasks. Accordingly, the potential range of the speedup factor of (Deadline-Monotonic) Partitioned-EDF (or P$^{DM}$-EDF) is tightened, due to its connection with $\rho$. However, the new range of the speedup factor holds for constrained-deadline tasks only, since the connection with $\rho$ was established only in this case.
 
 The improvements are achieved via three techniques. First, by restricting to task sets of different sizes, we investigate $\rho$ from the perspective of sequence analysis. We show that the auxiliary sequence $\{\eta_n\}$ is nearly increasing.
 This enables us to estimate $\rho$ asymptotically, and suggests that $\rho$ can be well-estimated only via large task sets. Second, we construct an auxiliary function which is larger than the approximate demand bound function but keeps $\rho$ unchanged. This makes it possible to beat the lower bound 1.5 using a relatively small task set, bypassing the difficulty in handling large task sets. Finally, we decompose $\rho$ to enable divide-and-conquer analysis, which plays a critical role in deriving the upper bound of $\rho$.
